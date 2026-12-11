@@ -1,3 +1,4 @@
+import React from "react";
 import { useMemo, useState } from "react";
 import { ArrowLeft, ArrowUpLeft, Menu, X, Sparkles, Instagram, Phone, Mail, MapPin, ChevronDown } from "lucide-react";
 
