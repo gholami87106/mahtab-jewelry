@@ -1,38 +1,105 @@
-import React, {useMemo, useState} from 'react';
-import {ArrowUpLeft, Search, Sparkles, X, Menu, Gem, ChevronDown} from 'lucide-react';
+import React, { useEffect, useMemo, useState } from "react";
+import "./style.css";
 
-const products = [
- {id:1,name:'انگشتر آوید',cat:'انگشتر',gold:'طلای زرد',karat:'۱۸ عیار · 750',color:'زرد',stone:'بدون نگین',style:'مینیمال',desc:'فرمی ساده و خوش‌تراش با سطح صیقلی؛ انتخابی ظریف برای استفاده‌ی روزمره و ترکیب با انگشترهای دیگر.',img:'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1100&q=90'},
- {id:2,name:'گردنبند هاله',cat:'گردنبند',gold:'طلای سفید',karat:'۱۸ عیار · 750',color:'سفید',stone:'نگین تزئینی؛ نوع سنگ تأیید نشده',style:'ظریف',desc:'زنجیری لطیف با آویزی درخشان؛ رنگ روشن طلای سفید جلوه‌ای مدرن و آرام ایجاد می‌کند.',img:'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1100&q=90'},
- {id:3,name:'گوشواره مهتاب',cat:'گوشواره',gold:'طلای رزگلد',karat:'۱۸ عیار · 750',color:'رزگلد',stone:'بدون نگین',style:'آویز',desc:'خطوط نرم و رنگ گرم رزگلد، این مدل را به انتخابی لطیف برای استایل‌های ساده و رسمی تبدیل می‌کند.',img:'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1100&q=90'},
- {id:4,name:'دستبند آترین',cat:'دستبند',gold:'طلای زرد',karat:'۱۸ عیار · 750',color:'زرد',stone:'بدون نگین',style:'کلاسیک',desc:'زنجیری کلاسیک با درخشش ملایم؛ به‌تنهایی یا در کنار ساعت و دستبندهای دیگر جلوه دارد.',img:'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1100&q=90'},
- {id:5,name:'انگشتر آذین',cat:'انگشتر',gold:'طلای سفید',karat:'۱۸ عیار · 750',color:'سفید',stone:'نگین تزئینی؛ نوع سنگ تأیید نشده',style:'نگین‌دار',desc:'قابی ساده با تمرکز بر درخشش مرکز کار؛ نمونه‌ای از طراحی‌های ظریف و چشم‌نواز.',img:'https://images.unsplash.com/photo-1603561596112-0a132b757442?auto=format&fit=crop&w=1100&q=90'},
- {id:6,name:'نیم‌ست ترانه',cat:'نیم‌ست',gold:'طلای زرد',karat:'۱۸ عیار · 750',color:'زرد',stone:'جزئیات تزئینی؛ نوع سنگ تأیید نشده',style:'مجلسی',desc:'هماهنگی گوشواره و گردنبند با فرم‌های نرم؛ مناسب استایل‌های رسمی و مهمانی.',img:'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1100&q=90'},
- {id:7,name:'گردنبند رستا',cat:'گردنبند',gold:'طلای رزگلد',karat:'۱۸ عیار · 750',color:'رزگلد',stone:'بدون نگین',style:'روزمره',desc:'آویزی مینیمال با طیف گرم صورتی؛ رزگلد از آلیاژ طلا با سهمی از مس ساخته می‌شود.',img:'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1100&q=90'},
- {id:8,name:'گوشواره نیلا',cat:'گوشواره',gold:'طلای زرد',karat:'۱۸ عیار · 750',color:'زرد',stone:'بدون نگین',style:'حلقه‌ای',desc:'فرمی کلاسیک و همیشه‌کاربردی؛ به‌راحتی با زنجیرها و دستبندهای ظریف هماهنگ می‌شود.',img:'https://images.unsplash.com/photo-1635767798638-3665a7b3b1e5?auto=format&fit=crop&w=1100&q=90'},
- {id:9,name:'النگوی مانا',cat:'النگو',gold:'طلای زرد',karat:'۱۸ عیار · 750',color:'زرد',stone:'بدون نگین',style:'مینیمال',desc:'سطح یکدست و پرداخت براق؛ مناسب استفاده‌ی تکی یا ساخت ترکیبی چندتایی.',img:'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1100&q=90'},
- {id:10,name:'انگشتر سپیده',cat:'انگشتر',gold:'طلای رزگلد',karat:'۱۸ عیار · 750',color:'رزگلد',stone:'نگین تزئینی؛ نوع سنگ تأیید نشده',style:'ظریف',desc:'ترکیب رنگ گرم و فرم نرم، با حال‌وهوایی رمانتیک و امروزی.',img:'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1100&q=90'},
- {id:11,name:'گردنبند درسا',cat:'گردنبند',gold:'طلای زرد',karat:'۱۸ عیار · 750',color:'زرد',stone:'بدون نگین',style:'لایه‌ای',desc:'زنجیر ظریف با جلوه‌ای کلاسیک؛ برای استایل لایه‌ای و ترکیب با آویزهای دیگر.',img:'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1100&q=90'},
- {id:12,name:'گوشواره باران',cat:'گوشواره',gold:'طلای سفید',karat:'۱۸ عیار · 750',color:'سفید',stone:'نگین تزئینی؛ نوع سنگ تأیید نشده',style:'مجلسی',desc:'درخشش روشن و طراحی چشمگیر؛ انتخابی مناسب برای تکمیل پوشش رسمی.',img:'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1100&q=90'},
- {id:13,name:'دستبند نیایش',cat:'دستبند',gold:'طلای رزگلد',karat:'۱۸ عیار · 750',color:'رزگلد',stone:'بدون نگین',style:'ظریف',desc:'زنجیر سبک با رنگی گرم و لطیف؛ مناسب هدیه و استفاده‌ی روزانه.',img:'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1100&q=90'},
- {id:14,name:'سرویس آناهید',cat:'سرویس',gold:'طلای زرد',karat:'۱۸ عیار · 750',color:'زرد',stone:'جزئیات تزئینی؛ نوع سنگ تأیید نشده',style:'مجلسی',desc:'هماهنگی چند قطعه در یک زبان طراحی؛ جلوه‌ای کامل برای موقعیت‌های ویژه.',img:'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1100&q=90'},
- {id:15,name:'مروارید سپهر',cat:'مرواریدی',gold:'طلای سفید',karat:'۱۸ عیار · 750',color:'سفید',stone:'مروارید تزئینی در تصویر؛ اصالت تأیید نشده',style:'کلاسیک',desc:'الهام‌گرفته از زیبایی مروارید؛ در خرید واقعی، طبیعی یا پرورشی بودن مروارید باید مشخص شود.',img:'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1100&q=90'},
- {id:16,name:'انگشتر یاقوت‌گون',cat:'جواهرات رنگی',gold:'طلای زرد',karat:'۱۸ عیار · 750',color:'زرد',stone:'سنگ رنگی تزئینی؛ نوع سنگ تأیید نشده',style:'رنگی',desc:'الهام از سنگ‌های رنگی در جواهرسازی؛ نام و طبیعی یا مصنوعی بودن سنگ در نمونه‌ی نمایشی تأیید نشده است.',img:'https://images.unsplash.com/photo-1603561596112-0a132b757442?auto=format&fit=crop&w=1100&q=90'}
-];
-const categories=['همه','انگشتر','گردنبند','گوشواره','دستبند','النگو','نیم‌ست','سرویس','مرواریدی','جواهرات رنگی'];
+const products = [{"name": "انگشتر آوید", "cat": "انگشتر", "gold": "طلای سفید", "karat": "۱۸ عیار · ۷۵۰", "stone": "نگین زیرکونیا", "style": "مینیمال", "desc": "ترکیب ظرافت و درخشش؛ مناسب استایل‌های روزمره و رسمی."}, {"name": "گردنبند مهتاب", "cat": "گردنبند", "gold": "طلای زرد", "karat": "۱۸ عیار · ۷۵۰", "stone": "مروارید پرورشی", "style": "کلاسیک", "desc": "آویز مرواریدی با زنجیر ظریف و جلوه‌ای آرام و زنانه."}, {"name": "گوشواره رُزا", "cat": "گوشواره", "gold": "طلای رزگلد", "karat": "۱۸ عیار · ۷۵۰", "stone": "سنگ کریستالی", "style": "مدرن", "desc": "فرمی الهام‌گرفته از گلبرگ با پرداخت براق."}, {"name": "دستبند آترین", "cat": "دستبند", "gold": "طلای زرد", "karat": "۱۸ عیار · ۷۵۰", "stone": "بدون نگین", "style": "ظریف", "desc": "زنجیر سبک با جزئیات هندسی کوچک."}, {"name": "حلقه آریانا", "cat": "حلقه", "gold": "طلای سفید", "karat": "۱۸ عیار · ۷۵۰", "stone": "نگین‌های کریستالی", "style": "لوکس", "desc": "ردیفی از نگین‌های درخشان با طراحی یکدست."}, {"name": "نیم‌ست لاله", "cat": "نیم‌ست", "gold": "طلای رزگلد", "karat": "۱۸ عیار · ۷۵۰", "stone": "سنگ صورتی", "style": "رمانتیک", "desc": "هماهنگی گوشواره و گردنبند با رنگی لطیف."}, {"name": "دستبند مروارید", "cat": "دستبند", "gold": "طلای سفید", "karat": "۱۸ عیار · ۷۵۰", "stone": "مروارید", "style": "کلاسیک", "desc": "ترکیب مرواریدهای روشن با اتصال‌های طلایی."}, {"name": "گردنبند آذر", "cat": "گردنبند", "gold": "طلای زرد", "karat": "۱۸ عیار · ۷۵۰", "stone": "سنگ قرمز", "style": "شاخص", "desc": "آویز مرکزی با رنگی عمیق و چشمگیر."}, {"name": "انگشتر نیلا", "cat": "انگشتر", "gold": "طلای رزگلد", "karat": "۱۸ عیار · ۷۵۰", "stone": "سنگ بنفش", "style": "هنری", "desc": "تراش مرکزی با الهام از جواهرات معاصر."}, {"name": "گوشواره ونوس", "cat": "گوشواره", "gold": "طلای زرد", "karat": "۱۸ عیار · ۷۵۰", "stone": "مروارید", "style": "مینیمال", "desc": "فرمی کشیده و سبک برای درخشش ظریف."}, {"name": "النگو سپیده", "cat": "النگو", "gold": "طلای زرد", "karat": "۱۸ عیار · ۷۵۰", "stone": "بدون نگین", "style": "مدرن", "desc": "سطح صیقلی و خطوط ساده با حس معماری."}, {"name": "ست آوینا", "cat": "ست", "gold": "طلای سفید", "karat": "۱۸ عیار · ۷۵۰", "stone": "نگین کریستالی", "style": "مجلسی", "desc": "مجموعه‌ای هماهنگ با جزئیات درخشان."}];
+const cats = ["همه", "انگشتر", "گردنبند", "گوشواره", "دستبند", "النگو", "نیم‌ست", "ست", "حلقه"];
+const art = ["ring","necklace","earrings","bracelet","ring2","set","pearl","ruby","amethyst","drop","bangle","set2"];
+
+function JewelryArt({index}) {
+  const kind = art[index % art.length];
+  return <div className={"jewel-art " + kind}>
+    <div className="glow" />
+    <svg viewBox="0 0 320 220" role="img" aria-label="تصویر تزئینی جواهر">
+      <defs>
+        <linearGradient id={"gold"+index} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff0bd"/><stop offset=".35" stopColor="#b98943"/><stop offset=".7" stopColor="#f5d58b"/><stop offset="1" stopColor="#765020"/></linearGradient>
+        <radialGradient id={"gem"+index}><stop stopColor="#fff"/><stop offset=".4" stopColor="#e8d9c7"/><stop offset="1" stopColor="#8d6b6b"/></radialGradient>
+      </defs>
+      {kind.includes("necklace") || kind==="drop" || kind==="set" || kind==="set2" ?
+        <><path d="M80 20 Q160 220 240 20" fill="none" stroke={"url(#gold"+index+")"} strokeWidth="4"/><path d="M160 150 L160 173" stroke={"url(#gold"+index+")"} strokeWidth="4"/><path d="M160 170 L177 188 L160 210 L143 188Z" fill={"url(#gem"+index+")"} stroke={"url(#gold"+index+")"} strokeWidth="3"/></> :
+        kind==="earrings" ? <><g fill="none" stroke={"url(#gold"+index+")"} strokeWidth="5"><path d="M105 50 Q65 90 105 140 Q145 90 105 50Z"/><path d="M215 50 Q175 90 215 140 Q255 90 215 50Z"/></g><circle cx="105" cy="148" r="18" fill={"url(#gem"+index+")"}/><circle cx="215" cy="148" r="18" fill={"url(#gem"+index+")"}/></> :
+        kind==="bracelet" || kind==="bangle" ? <><ellipse cx="160" cy="112" rx="105" ry="58" fill="none" stroke={"url(#gold"+index+")"} strokeWidth="12"/><ellipse cx="160" cy="112" rx="87" ry="42" fill="none" stroke="#f4dfb4" strokeWidth="2" opacity=".5"/></> :
+        <><ellipse cx="160" cy="126" rx="88" ry="49" transform="rotate(-18 160 126)" fill="none" stroke={"url(#gold"+index+")"} strokeWidth="13"/><path d="M160 65 L177 82 L160 99 L143 82Z" fill={"url(#gem"+index+")"} stroke={"url(#gold"+index+")"} strokeWidth="3"/><path d="M160 99 L160 113" stroke={"url(#gold"+index+")"} strokeWidth="5"/></>}
+      <circle cx="160" cy="82" r="5" fill="#fff4d4" opacity=".8"/>
+    </svg>
+  </div>;
+}
+
+
+function OpeningAnimation({ onFinish }) {
+  useEffect(() => {
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const timer = window.setTimeout(onFinish, reduced ? 900 : 5200);
+    return () => window.clearTimeout(timer);
+  }, [onFinish]);
+
+  return <div className="opening-scene" role="dialog" aria-label="معرفی ماه‌تاب" aria-modal="true">
+    <div className="opening-grain" />
+    <div className="opening-caption"><span>MAHTAB JEWELRY</span><i /> <small>AN INVITATION TO SHINE</small></div>
+    <div className="gift-stage" aria-hidden="true">
+      <div className="gift-shadow" />
+      <div className="jewel-envelope">
+        <div className="envelope-back" />
+        <div className="envelope-pocket" />
+        <div className="envelope-flap" />
+        <div className="envelope-seal">☾</div>
+        <div className="hero-ring">
+          <svg viewBox="0 0 220 230" role="img" aria-label="انگشتر نگین‌دار طلایی">
+            <defs>
+              <linearGradient id="introGold" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff2c9"/><stop offset=".28" stopColor="#b78642"/><stop offset=".56" stopColor="#f8dda0"/><stop offset=".82" stopColor="#8b5e2e"/><stop offset="1" stopColor="#f7d994"/></linearGradient>
+              <linearGradient id="introStone" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff"/><stop offset=".45" stopColor="#dce7e8"/><stop offset="1" stopColor="#82949a"/></linearGradient>
+              <filter id="introGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <ellipse cx="110" cy="150" rx="65" ry="34" transform="rotate(-17 110 150)" fill="none" stroke="url(#introGold)" strokeWidth="15"/>
+            <ellipse cx="110" cy="150" rx="65" ry="34" transform="rotate(-17 110 150)" fill="none" stroke="#fff0c8" strokeWidth="2" opacity=".8"/>
+            <path d="M91 103 L110 76 L129 103 L122 119 L98 119Z" fill="url(#introGold)"/>
+            <path d="M110 35 L137 65 L110 96 L83 65Z" fill="url(#introStone)" stroke="#f8e6bf" strokeWidth="3" filter="url(#introGlow)"/>
+            <path d="M110 35 L110 96 M83 65 L137 65 M92 47 L128 83 M128 47 L92 83" stroke="#fff" strokeWidth="1.5" opacity=".75"/>
+            <path d="M110 24 L114 33 L124 37 L114 41 L110 51 L106 41 L96 37 L106 33Z" fill="#fff8df" className="ring-star"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div className="opening-title"><span>ماه‌تاب</span><small>درخشش، از یک لحظه آغاز می‌شود</small></div>
+    <button className="opening-skip" onClick={onFinish}>ورود به گالری <b>←</b></button>
+    <div className="opening-foot">A MOMENT OF ELEGANCE <span>✦</span> EST. 2026</div>
+  </div>;
+}
+
 export default function App(){
- const [category,setCategory]=useState('همه'); const [query,setQuery]=useState(''); const [selected,setSelected]=useState(null); const [menu,setMenu]=useState(false);
- const visible=useMemo(()=>products.filter(p=>(category==='همه'||p.cat===category)&&`${p.name} ${p.cat} ${p.gold} ${p.style}`.includes(query.trim())),[category,query]);
- return <div className="site">
-  <div className="demo"><span>MAHTAB · JEWELRY ATELIER</span><b>این وب‌سایت صرفاً یک نمونه‌کار نمایشی است؛ فروشگاه واقعی نیست.</b><span>DESIGN STUDY — 2026</span></div>
-  <header className="header"><button className="menuBtn" onClick={()=>setMenu(!menu)} aria-label="منو">{menu?<X/>:<Menu/>}</button><nav className={menu?'nav open':'nav'}><a href="#collection" onClick={()=>setMenu(false)}>گالری جواهرات</a><a href="#craft" onClick={()=>setMenu(false)}>دنیای طلا</a><a href="#about" onClick={()=>setMenu(false)}>داستان ماه‌تاب</a></nav><a href="#top" className="logo"><span className="logoMark">✧</span><span>ماه‌تاب<small>MAHTAB JEWELRY</small></span></a><a className="headerLink" href="#collection">اکتشاف مجموعه <ArrowUpLeft size={16}/></a></header>
-  <main id="top"><section className="hero"><div className="heroText"><div className="eyebrow"><i/> THE ART OF JEWELRY</div><h1>درخششِ تو،<br/><em>روایتِ توست.</em></h1><p>جهانی از فرم، نور و ظرافت؛ مجموعه‌ای الهام‌گرفته از زیبایی ماندگار جواهرات.</p><a className="primary" href="#collection">ورود به گالری <ArrowUpLeft size={17}/></a><div className="heroFoot"><span>01 — 16</span><span>کالکشن منتخب ماه‌تاب</span></div></div><div className="heroVisual"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1600&q=95" alt="چیدمان لوکس جواهرات طلایی"/><div className="verticalNote">ELEGANCE IN EVERY DETAIL</div><div className="imageSeal"><Sparkles size={18}/><span>زیبایی<br/>بی‌زمان</span></div></div><div className="heroIndex">M / 01</div></section>
-  <div className="marquee"><span>GOLD · FORM · LIGHT · TIMELESS BEAUTY · GOLD · FORM · LIGHT · TIMELESS BEAUTY ·</span></div>
-  <section className="collection section" id="collection"><div className="sectionIntro"><div><div className="eyebrow">THE MAHTAB COLLECTION</div><h2>گالری <em>درخشش</em></h2><p>هر قطعه، دنیایی از جزئیات دارد. انتخاب کن، تماشا کن و بیشتر بشناس.</p></div><div className="count"><strong>۱۶</strong><span>قطعه‌ی منتخب<br/>در گالری نمایشی</span></div></div><div className="toolbar"><div className="filters">{categories.map(c=><button key={c} className={category===c?'selected':''} onClick={()=>setCategory(c)}>{c}</button>)}</div><label className="search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="جست‌وجو در گالری..."/></label></div><div className="grid">{visible.map((p,i)=><article className="card" key={p.id} onClick={()=>setSelected(p)}><div className="cardImage"><img src={p.img} alt={p.name} loading={i>3?'lazy':'eager'}/><span className="view">مشاهده جزئیات <ArrowUpLeft size={14}/></span><span className="number">{String(p.id).padStart(2,'0')}</span></div><div className="cardInfo"><div><small>{p.cat} / {p.gold}</small><h3>{p.name}</h3></div><span className="cardArrow">↖</span></div><div className="cardSub"><span>{p.karat}</span><span>{p.style}</span></div></article>)}</div>{visible.length===0&&<div className="empty">جواهری با این مشخصات پیدا نشد.</div>}</section>
-  <section className="craft" id="craft"><div className="craftIntro"><div className="eyebrow">A GUIDE TO GOLD</div><h2>پشتِ درخشش،<br/><em>دانشی نهفته است.</em></h2><p>شناخت رنگ و عیار طلا کمک می‌کند انتخابی آگاهانه‌تر داشته باشیم.</p><a href="#goldGuide">آشنایی با طلا <ChevronDown size={16}/></a></div><div className="metalCards"><article><div className="metalSample yellow"/><small>01 / YELLOW GOLD</small><h3>طلای زرد</h3><p>رنگ کلاسیک طلا که معمولاً با نقره و مس آلیاژ می‌شود تا استحکام بیشتری پیدا کند.</p></article><article><div className="metalSample white"/><small>02 / WHITE GOLD</small><h3>طلای سفید</h3><p>آلیاژی با فلزات روشن‌رنگ؛ برخی قطعات برای درخشندگی بیشتر با رودیوم پوشش داده می‌شوند.</p></article><article><div className="metalSample rose"/><small>03 / ROSE GOLD</small><h3>طلای رزگلد</h3><p>رنگ صورتی تا مسی که به‌واسطه‌ی سهم بیشتر مس در ترکیب آلیاژ به‌وجود می‌آید.</p></article></div></section>
-  <section className="goldGuide section" id="goldGuide"><div className="guideBadge"><Gem size={24}/><span>THE GOLD<br/>STANDARD</span></div><div><div className="eyebrow">KNOW YOUR KARAT</div><h2>عیار ۱۸؛ یعنی چه؟</h2><p>طلای ۱۸ عیار از ۲۴ بخش، ۱۸ بخش طلای خالص دارد؛ یعنی حدود ۷۵٪ طلا و ۲۵٪ فلزات دیگر در آلیاژ. نشان 750 نیز به همین میزان خلوص اشاره دارد.</p></div><div className="purity"><strong>750</strong><span>18 KARAT<br/>75% PURE GOLD</span></div></section>
-  <section className="about" id="about"><div className="aboutImage"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=90" alt="جزئیات جواهرات"/></div><div className="aboutText"><div className="eyebrow">THE MAHTAB STORY</div><h2>زیبایی در جزئیات<br/><em>آغاز می‌شود.</em></h2><p>ماه‌تاب، روایتی تصویری از هنر جواهرسازی است؛ جایی برای کشف فرم‌ها، شناخت طلا و تماشای ظرافتی که در هر قطعه پنهان شده.</p><div className="aboutLine"><span>MAHTAB</span><span>JEWELRY ATELIER · 2026</span></div></div></section></main>
-  <footer><div className="footerTop"><a href="#top" className="logo footerLogo"><span className="logoMark">✧</span><span>ماه‌تاب<small>MAHTAB JEWELRY</small></span></a><p>هنرِ درخشش، در قابِ جزئیات.</p><a className="toTop" href="#top">بازگشت به بالا ↑</a></div><div className="footerBottom"><span>این وب‌سایت یک نمونه‌کار نمایشی است و فروشگاه واقعی نیست.</span><span>طراحی وب‌سایت: gholami_106</span></div></footer>
-  {selected&&<div className="overlay" onClick={()=>setSelected(null)}><div className="detail" onClick={e=>e.stopPropagation()}><button className="close" onClick={()=>setSelected(null)} aria-label="بستن"><X/></button><div className="detailImage"><img src={selected.img} alt={selected.name}/></div><div className="detailText"><div className="eyebrow">MAHTAB SELECTION / {String(selected.id).padStart(2,'0')}</div><h2>{selected.name}</h2><p>{selected.desc}</p><dl><div><dt>دسته‌بندی</dt><dd>{selected.cat}</dd></div><div><dt>نوع طلا</dt><dd>{selected.gold}</dd></div><div><dt>عیار</dt><dd>{selected.karat}</dd></div><div><dt>رنگ</dt><dd>{selected.color}</dd></div><div><dt>نگین</dt><dd>{selected.stone}</dd></div><div><dt>سبک طراحی</dt><dd>{selected.style}</dd></div></dl><small className="disclaimer">این تصویر و مشخصات صرفاً برای نمایش نمونه‌کار هستند؛ جنس و اصالت محصول واقعی را نمی‌توان از تصویر تأیید کرد.</small></div></div></div>}
+ const [cat,setCat]=useState("همه"), [query,setQuery]=useState(""), [selected,setSelected]=useState(null);
+ const [showOpening,setShowOpening]=useState(true);
+ const finishOpening=React.useCallback(()=>setShowOpening(false),[]);
+ const shown=useMemo(()=>products.filter((p)=> (cat==="همه"||p.cat===cat) && (p.name+p.cat+p.gold+p.stone).includes(query.trim())),[cat,query]);
+ return <div className="site" dir="rtl">
+  {showOpening&&<OpeningAnimation onFinish={finishOpening}/>}
+  <header className="topbar"><a className="brand" href="#home"><span className="moon">☾</span><span>ماه‌تاب</span><small>MAHTAB JEWELRY</small></a>
+   <nav><a href="#collection">مجموعه جواهرات</a><a href="#knowledge">شناخت طلا</a><a href="#about">درباره ماه‌تاب</a></nav>
+   <a className="nav-cta" href="#collection">گشت‌وگذار در مجموعه <b>↙</b></a>
+  </header>
+  <main>
+   <section className="hero" id="home">
+    <div className="hero-photo"></div><div className="hero-shade"></div>
+    <div className="hero-content"><span className="eyebrow"><i/> هنرِ ماندگار، در جزئیات</span>
+     <h1>زیبایی،<br/><em>در جزئیات</em> ماندگار می‌شود.</h1>
+     <p>روایتی از درخشش و ظرافت؛ مجموعه‌ای الهام‌گرفته از زیبایی‌های بی‌زمان.</p>
+     <a className="gold-button" href="#collection">کشف مجموعه <span>←</span></a>
+    </div>
+    <div className="hero-index">۰۱ <span/> ۰۳</div><div className="hero-note">MAHTAB · THE ART OF DETAILS</div>
+    <div className="hero-bottom"><span>کالکشن منتخب ماه‌تاب</span><span>SCROLL TO DISCOVER ↓</span></div>
+   </section>
+   <section className="intro" id="about"><div className="intro-mark">✳</div><div><span className="eyebrow">THE MAHTAB STORY</span><h2>هر قطعه، <em>روایتی برای درخشیدن</em></h2></div><p>در ماه‌تاب، زیبایی در ظرافتِ انتخاب‌هاست؛ از خطوط ساده تا درخشش سنگ‌ها، هر طراحی برای ماندن در خاطره شکل می‌گیرد.</p></section>
+   <section className="collection" id="collection">
+    <div className="section-head"><div><span className="eyebrow">THE COLLECTION / 2026</span><h2>گالری <em>جواهرات</em></h2></div><span className="count">۰۱۲ — PIECES</span></div>
+    <div className="tools"><div className="filters">{cats.map(c=><button key={c} className={cat===c?"active":""} onClick={()=>setCat(c)}>{c}</button>)}</div><label className="search">⌕ <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="جست‌وجوی جواهر..." /></label></div>
+    <div className="products">{shown.map(p=>{const index=products.indexOf(p);return <button className="product" key={p.name} onClick={()=>setSelected(p)}><JewelryArt index={index}/><div className="product-meta"><span>{p.cat} / {p.gold}</span><b>↗</b></div><h3>{p.name}</h3><p>{p.style} · {p.karat}</p></button>})}</div>
+    {shown.length===0&&<div className="empty">موردی با این مشخصات پیدا نشد.</div>}
+   </section>
+   <section className="knowledge" id="knowledge"><div className="knowledge-title"><span className="eyebrow">A LITTLE KNOWLEDGE</span><h2>زیبایی را <em>بشناسیم</em></h2><p>جزئیاتی کوچک که انتخاب و شناخت جواهرات را دلنشین‌تر می‌کنند.</p></div>
+    <div className="knowledge-grid"><article><span>۰۱</span><h3>طلای زرد</h3><p>رنگی گرم و کلاسیک که از ترکیب طلا با فلزاتی مانند مس و نقره به دست می‌آید.</p><i className="swatch yellow"/></article><article><span>۰۲</span><h3>طلای سفید</h3><p>ظاهری روشن و مدرن؛ معمولاً با فلزات سفیدرنگ آلیاژ می‌شود و ممکن است روکش رودیوم داشته باشد.</p><i className="swatch white"/></article><article><span>۰۳</span><h3>طلای رزگلد</h3><p>ته‌رنگ صورتی و گرم آن از سهم بیشتر مس در ترکیب آلیاژ ایجاد می‌شود.</p><i className="swatch rose"/></article><article><span>۰۴</span><h3>عیار ۱۸</h3><p>در طلای ۱۸ عیار، ۷۵ درصد وزن آلیاژ از طلای خالص تشکیل شده است؛ نشان رایج آن ۷۵۰ است.</p><i className="swatch gold"/></article></div>
+   </section>
+   <section className="quote"><span>“</span><p>درخشش واقعی، همیشه در جزئیات پنهان است.</p><small>MAHTAB JEWELRY · EST. 2026</small></section>
+  </main>
+  <footer><a className="brand" href="#home"><span className="moon">☾</span><span>ماه‌تاب</span><small>MAHTAB JEWELRY</small></a><p>این وب‌سایت یک نمونه‌کار نمایشی است و فروشگاه واقعی نیست.</p><small>طراحی وب‌سایت: gholami_106</small></footer>
+  {selected&&<div className="modal-backdrop" onClick={()=>setSelected(null)}><div className="modal" onClick={e=>e.stopPropagation()}><button className="close" onClick={()=>setSelected(null)}>×</button><JewelryArt index={products.indexOf(selected)}/><div className="modal-copy"><span className="eyebrow">MAHTAB SIGNATURE PIECE</span><h2>{selected.name}</h2><p>{selected.desc}</p><dl><div><dt>نوع طلا</dt><dd>{selected.gold}</dd></div><div><dt>عیار</dt><dd>{selected.karat}</dd></div><div><dt>سنگ / متریال</dt><dd>{selected.stone}</dd></div><div><dt>سبک</dt><dd>{selected.style}</dd></div></dl><small>مشخصات این قطعه صرفاً جهت نمایش در نمونه‌کار درج شده‌اند.</small></div></div></div>}
  </div>
 }
